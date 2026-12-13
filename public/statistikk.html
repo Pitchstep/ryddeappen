@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Statistikk – Ryddeappen</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="top">
+        <span class="logo">Ryddeappen</span>
+        <div class="user">
+            <span id="user-name"></span>
+            <button id="logout" type="button">Logg ut</button>
+        </div>
+    </header>
+
+    <nav class="menu" aria-label="Hovedmeny">
+        <a href="/">Oppgaver</a>
+        <a href="/historikk.html">Historikk</a>
+        <a href="/statistikk.html">Statistikk</a>
+        <a href="/admin.html" id="admin-link">Admin</a>
+    </nav>
+
+    <main>
+        <h1>Statistikk</h1>
+        <p class="intro">Hvem har gjort mest? Rangert etter poeng.</p>
+
+        <div class="tabs" role="group" aria-label="Velg periode">
+            <button type="button" data-period="week" aria-pressed="true">Denne uken</button>
+            <button type="button" data-period="month" aria-pressed="false">Denne måneden</button>
+            <button type="button" data-period="all" aria-pressed="false">Totalt</button>
+        </div>
+
+        <ol id="stats" class="list"></ol>
+        <p id="total" class="intro"></p>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/statistikk.js"></script>
+</body>
+</html>

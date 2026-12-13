@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin – Ryddeappen</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="top">
+        <span class="logo">Ryddeappen</span>
+        <div class="user">
+            <span id="user-name"></span>
+            <button id="logout" type="button">Logg ut</button>
+        </div>
+    </header>
+
+    <nav class="menu" aria-label="Hovedmeny">
+        <a href="/">Oppgaver</a>
+        <a href="/historikk.html">Historikk</a>
+        <a href="/statistikk.html">Statistikk</a>
+        <a href="/admin.html" id="admin-link">Admin</a>
+    </nav>
+
+    <main>
+        <h1>Administrer oppgaver</h1>
+
+        <p id="no-access" class="message error hidden">Bare foreldre har tilgang til denne siden.</p>
+
+        <div id="admin-content">
+            <p class="intro">Her kan foreldre legge til nye oppgaver eller fjerne gamle. Historikken blir ikke slettet.</p>
+
+            <form id="chore-form" novalidate>
+                <div class="form-row">
+                    <div>
+                        <label for="chore-name">Ny oppgave</label>
+                        <input type="text" id="chore-name" maxlength="60" required>
+                    </div>
+                    <div>
+                        <label for="chore-points">Poeng</label>
+                        <select id="chore-points">
+                            <option>1</option>
+                            <option selected>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Legg til</button>
+                </div>
+            </form>
+
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+
+            <h2>Oppgaver nå</h2>
+            <ul id="chore-list" class="list"></ul>
+        </div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

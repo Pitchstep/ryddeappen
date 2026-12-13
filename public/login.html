@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Logg inn – Ryddeappen</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page">
+    <main>
+        <h1>Ryddeappen</h1>
+        <p class="intro">Logg inn for å registrere husarbeid.</p>
+
+        <form id="login-form" class="login-box" novalidate>
+            <label for="username">Brukernavn</label>
+            <input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" required>
+
+            <label for="password">Passord</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <p id="message" class="message error" role="alert"></p>
+
+            <button type="submit" class="btn">Logg inn</button>
+        </form>
+
+        <p class="hint">Har du glemt passordet? Spør en forelder.</p>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

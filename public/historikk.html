@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Historikk – Ryddeappen</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="top">
+        <span class="logo">Ryddeappen</span>
+        <div class="user">
+            <span id="user-name"></span>
+            <button id="logout" type="button">Logg ut</button>
+        </div>
+    </header>
+
+    <nav class="menu" aria-label="Hovedmeny">
+        <a href="/">Oppgaver</a>
+        <a href="/historikk.html">Historikk</a>
+        <a href="/statistikk.html">Statistikk</a>
+        <a href="/admin.html" id="admin-link">Admin</a>
+    </nav>
+
+    <main>
+        <h1>Historikk</h1>
+        <p class="intro">Alt familien har registrert, nyeste først.</p>
+
+        <label for="filter">Vis</label>
+        <select id="filter">
+            <option value="">Alle i familien</option>
+        </select>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+
+        <div id="history"></div>
+    </main>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/historikk.js"></script>
+</body>
+</html>

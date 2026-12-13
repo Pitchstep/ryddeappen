@@ -1,0 +1,330 @@
+:root {
+    --bg: #f6f5f1;
+    --text: #222;
+    --muted: #666;
+    --line: #dcd9d0;
+    --green: #2e6b4f;
+    --green-dark: #22513c;
+    --red: #b3261e;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1 {
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+}
+
+h2 {
+    font-size: 1rem;
+    margin: 24px 0 8px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+a {
+    color: var(--green);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid #e0a100;
+    outline-offset: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------- Topp og meny ---------- */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--green);
+    color: var(--white);
+}
+
+.top .logo {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.top .user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+}
+
+.top button {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: var(--white);
+    border-radius: 4px;
+    padding: 4px 10px;
+}
+
+.menu {
+    display: flex;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.menu a {
+    flex: 1;
+    text-align: center;
+    padding: 12px 4px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.menu a[aria-current="page"] {
+    color: var(--green);
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--green);
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 16px 90px;
+}
+
+.intro {
+    color: var(--muted);
+    margin: 0 0 16px;
+}
+
+/* På mobil ligger menyen nederst, så den er lett å nå med tommelen */
+@media (max-width: 699px) {
+    .menu {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        border-top: 1px solid var(--line);
+        border-bottom: none;
+    }
+
+    .menu a[aria-current="page"] {
+        box-shadow: inset 0 3px 0 var(--green);
+    }
+}
+
+/* ---------- Lister ---------- */
+
+.list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.list li:last-child {
+    border-bottom: none;
+}
+
+.list .name {
+    flex: 1;
+}
+
+.list .small {
+    color: var(--muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.btn {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 14px;
+}
+
+.btn:hover {
+    background: var(--green-dark);
+}
+
+.btn-light {
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+.btn-light:hover {
+    border-color: #999;
+}
+
+.btn-danger {
+    color: var(--red);
+}
+
+/* ---------- Meldinger ---------- */
+
+.message {
+    min-height: 1.5em;
+    margin: 8px 0 12px;
+}
+
+.message.ok {
+    color: var(--green);
+}
+
+.message.error {
+    color: var(--red);
+}
+
+.summary {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+}
+
+/* ---------- Skjema ---------- */
+
+label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background: var(--white);
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.form-row > div:first-child {
+    flex: 1;
+}
+
+.form-row select {
+    width: 70px;
+}
+
+.form-row .btn {
+    height: 46px;
+}
+
+/* ---------- Innlogging ---------- */
+
+.login-page main {
+    max-width: 380px;
+    padding-top: 12vh;
+}
+
+.login-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 24px 20px;
+}
+
+.login-box .btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+}
+
+.login-page .hint {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 16px;
+}
+
+/* ---------- Statistikk ---------- */
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+}
+
+.tabs button[aria-pressed="true"] {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+.rank {
+    width: 1.6em;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.stat-person {
+    flex: 1;
+}
+
+.bar {
+    height: 10px;
+    background: #e6e3da;
+    border-radius: 5px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.bar div {
+    height: 100%;
+    background: var(--green);
+}

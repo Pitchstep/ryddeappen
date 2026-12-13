@@ -1,0 +1,17 @@
+{
+  "name": "ryddeapp",
+  "version": "1.0.0",
+  "description": "Webapp der familien kan registrere husarbeid og se hvem som har gjort hva",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node db/seed.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}
