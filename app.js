@@ -11,17 +11,16 @@ const app = express();
 app.use(express.json());
 
 app.use(session({
-    secret: process.env.SESSION_SECRET || 'bytt-denne-hemmeligheten',
+    secret: process.env.SESSION_SECRET || 'insane_secret',
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
         sameSite: 'lax',
-        maxAge: 1000 * 60 * 60 * 24 * 7 // en uke
+        maxAge: 1000 * 60 * 60 * 24 * 7
     }
 }));
 
-// Sidene i appen krever innlogging. login.html, css og js er åpne.
 const protectedPages = ['/', '/index.html', '/historikk.html', '/statistikk.html', '/admin.html'];
 app.get(protectedPages, (req, res, next) => {
     if (!req.session.userId) {
@@ -40,7 +39,6 @@ app.use('/api', (req, res) => {
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Ugyldig JSON og andre feil
 app.use((err, req, res, next) => {
     if (err.type === 'entity.parse.failed') {
         return res.status(400).json({ error: 'Ugyldig JSON' });

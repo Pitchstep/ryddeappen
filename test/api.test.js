@@ -1,6 +1,3 @@
-// Tester for API-et. Kjøres med: npm test
-// Bruker en egen testdatabase, så den ekte databasen ikke blir endret.
-
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
 const path = require('path');
@@ -28,7 +25,6 @@ after(() => {
     fs.rmSync(testDb, { force: true });
 });
 
-// Liten hjelpefunksjon som husker sesjons-cookien, som en nettleser
 async function request(method, url, body, cookie) {
     const res = await fetch(baseUrl + url, {
         method,

@@ -4,12 +4,10 @@ const { requireLogin } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Finner datoen perioden starter, som tekst (YYYY-MM-DD)
 function periodStart(period) {
     const d = new Date();
 
     if (period === 'week') {
-        // Uka starter på mandag. getDay() gir 0 for søndag.
         const daysSinceMonday = (d.getDay() + 6) % 7;
         d.setDate(d.getDate() - daysSinceMonday);
     } else if (period === 'month') {
@@ -29,7 +27,6 @@ router.get('/stats', requireLogin, (req, res) => {
         return res.status(400).json({ error: 'Perioden må være week, month eller all' });
     }
 
-    // LEFT JOIN gjør at også de som ikke har gjort noe kommer med (med 0)
     const rows = db.prepare(`
         SELECT u.id, u.name,
                COUNT(cc.id) AS count,

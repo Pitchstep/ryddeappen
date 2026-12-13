@@ -25,7 +25,6 @@ function render() {
         return;
     }
 
-    // Lager en ny overskrift og liste hver gang dagen endrer seg
     let currentDay = null;
     let list;
 
@@ -45,7 +44,6 @@ function render() {
             el('span', pointsText(entry.points), 'small')
         );
 
-        // Man kan fjerne sine egne, foreldre kan fjerne alle
         if (entry.user_id === me.id || me.role === 'forelder') {
             const button = el('button', 'Fjern', 'btn-light');
             button.setAttribute('aria-label', `Fjern ${entry.chore} fra ${entry.user}`);

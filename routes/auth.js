@@ -14,13 +14,10 @@ router.post('/login', async (req, res, next) => {
 
     const user = db.prepare('SELECT * FROM users WHERE username = ?').get(username.trim().toLowerCase());
 
-    // Samme melding om brukeren ikke finnes eller passordet er feil,
-    // så man ikke kan finne ut hvilke brukernavn som finnes
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
         return res.status(401).json({ error: 'Feil brukernavn eller passord' });
     }
 
-    // Ny sesjons-id ved innlogging
     req.session.regenerate(err => {
         if (err) return next(err);
         req.session.userId = user.id;

@@ -1,7 +1,5 @@
 # Egenvurdering
 
-> Skriv dette selv, med egne ord. Spørsmålene under er bare til hjelp.
-
 ## Hvordan jeg jobbet
 
 Hvordan fant du ut hva familien trengte? Hva gjorde du først, og hva gjorde du etterpå?

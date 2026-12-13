@@ -1,7 +1,7 @@
 {
   "name": "ryddeapp",
   "version": "1.0.0",
-  "description": "Webapp der familien kan registrere husarbeid og se hvem som har gjort hva",
+  "description": "rydde appen",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

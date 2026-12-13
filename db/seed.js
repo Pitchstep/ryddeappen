@@ -1,12 +1,8 @@
-// Lager tabellene på nytt og fyller dem med testdata.
-// Kjøres med: npm run seed
-
 const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcrypt');
 const db = require('./database');
 
-// Alle testbrukerne har samme passord, så det er lett å teste
 const TEST_PASSWORD = 'ryddig123';
 
 const users = [
@@ -29,8 +25,6 @@ const chores = [
     ['Tørke støv', 2]
 ];
 
-// Hvor ofte hver person gjør noe en vanlig dag (0 til 1).
-// Ulike tall gjør at statistikken får noe å vise.
 const howOften = { kari: 0.9, ola: 0.55, emma: 0.6, jonas: 0.35 };
 
 function formatDate(d) {
@@ -61,7 +55,6 @@ function seed() {
     const insertChore = db.prepare('INSERT INTO chores (name, points) VALUES (?, ?)');
     const choreIds = chores.map(([name, points]) => insertChore.run(name, points).lastInsertRowid);
 
-    // Registreringer de siste 40 dagene
     const insertDone = db.prepare('INSERT INTO completed_chores (user_id, chore_id, done_at) VALUES (?, ?, ?)');
     const addAll = db.transaction(() => {
         for (let daysAgo = 40; daysAgo >= 0; daysAgo--) {

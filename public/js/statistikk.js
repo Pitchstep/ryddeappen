@@ -13,7 +13,6 @@ async function loadStats(period) {
     const list = document.getElementById('stats');
     list.innerHTML = '';
 
-    // Den som har flest poeng får full stolpe, de andre i forhold til det
     const most = Math.max(...stats.map(p => p.points), 1);
 
     stats.forEach((person, i) => {

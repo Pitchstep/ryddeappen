@@ -6,13 +6,10 @@ const router = express.Router();
 
 router.use(requireLogin);
 
-// Gjør om til et positivt heltall, eller null hvis det ikke går
 function toId(value) {
     const n = Number(value);
     return Number.isInteger(n) && n > 0 ? n : null;
 }
-
-// --- Oppgaver ---
 
 router.get('/chores', (req, res) => {
     const chores = db.prepare('SELECT id, name, points FROM chores WHERE active = 1 ORDER BY name').all();
@@ -40,7 +37,6 @@ router.post('/chores', requireAdmin, (req, res) => {
     res.status(201).json({ id: result.lastInsertRowid, name, points });
 });
 
-// Oppgaven blir bare skjult (active = 0), så den gamle historikken ikke forsvinner
 router.delete('/chores/:id', requireAdmin, (req, res) => {
     const id = toId(req.params.id);
     const result = db.prepare('UPDATE chores SET active = 0 WHERE id = ? AND active = 1').run(id);
@@ -50,8 +46,6 @@ router.delete('/chores/:id', requireAdmin, (req, res) => {
     }
     res.json({ message: 'Oppgaven er slettet' });
 });
-
-// --- Utførte oppgaver ---
 
 router.get('/completed', (req, res) => {
     let limit = toId(req.query.limit) || 100;
@@ -77,7 +71,6 @@ router.post('/completed', (req, res) => {
         return res.status(400).json({ error: 'Velg en gyldig oppgave' });
     }
 
-    // Brukeren hentes fra sesjonen, ikke fra det klienten sender
     const result = db.prepare('INSERT INTO completed_chores (user_id, chore_id) VALUES (?, ?)')
         .run(req.session.userId, chore.id);
 

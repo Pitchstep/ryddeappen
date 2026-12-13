@@ -39,7 +39,6 @@ async function registerChore(chore, button) {
     }, 1500);
 }
 
-// Viser en melding med en Angre-knapp, i tilfelle man trykket feil
 function showUndo(done) {
     showMessage(`${done.chore} er registrert. `);
 

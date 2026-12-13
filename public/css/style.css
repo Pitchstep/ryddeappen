@@ -57,8 +57,6 @@ button {
     display: none !important;
 }
 
-/* ---------- Topp og meny ---------- */
-
 .top {
     display: flex;
     justify-content: space-between;
@@ -120,7 +118,6 @@ main {
     margin: 0 0 16px;
 }
 
-/* På mobil ligger menyen nederst, så den er lett å nå med tommelen */
 @media (max-width: 699px) {
     .menu {
         position: fixed;
@@ -135,8 +132,6 @@ main {
         box-shadow: inset 0 3px 0 var(--green);
     }
 }
-
-/* ---------- Lister ---------- */
 
 .list {
     list-style: none;
@@ -198,8 +193,6 @@ main {
     color: var(--red);
 }
 
-/* ---------- Meldinger ---------- */
-
 .message {
     min-height: 1.5em;
     margin: 8px 0 12px;
@@ -221,8 +214,6 @@ main {
     padding: 10px 12px;
     margin-bottom: 8px;
 }
-
-/* ---------- Skjema ---------- */
 
 label {
     display: block;
@@ -258,8 +249,6 @@ select {
     height: 46px;
 }
 
-/* ---------- Innlogging ---------- */
-
 .login-page main {
     max-width: 380px;
     padding-top: 12vh;
@@ -283,8 +272,6 @@ select {
     font-size: 0.9rem;
     margin-top: 16px;
 }
-
-/* ---------- Statistikk ---------- */
 
 .tabs {
     display: flex;

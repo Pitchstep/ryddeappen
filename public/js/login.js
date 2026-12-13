@@ -1,7 +1,6 @@
 const form = document.getElementById('login-form');
 const message = document.getElementById('message');
 
-// Er man allerede logget inn, trenger man ikke se denne siden
 fetch('/api/me').then(res => {
     if (res.ok) location.href = '/';
 });

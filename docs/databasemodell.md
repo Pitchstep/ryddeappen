@@ -1,6 +1,6 @@
 # Databasemodell
 
-Databasen er SQLite og ligger i filen `ryddeapp.db`. Tabellene lages av `db/schema.sql`.
+Databasen er SQLite og ligger i filen `ryddeapp.db`
 
 ```mermaid
 erDiagram
