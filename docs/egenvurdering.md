@@ -2,44 +2,30 @@
 
 ## Hvordan jeg jobbet
 
-Hvordan fant du ut hva familien trengte? Hva gjorde du først, og hva gjorde du etterpå?
+Jeg jobbet bra. Først begynte jeg med design og begynte å kode etter jeg hadde et godt mål.
 
 
 
 ## Hva fungerer bra
 
-Hvilke krav er oppfylt? Hva er du mest fornøyd med?
+Alt fungerer fint. Mobil tilpasninger fungerer også.
 
 
 
 ## Hva kunne vært bedre
 
-Hva ville du gjort annerledes, eller lagt til hvis du hadde mer tid?
+Kanskje brukt mer tid på CSS, den ser ganaske basic ut men jeg er ikke helt gudlig på CSS.
 
 
 
 ## Kompetansemålene
 
-**Brukergrensesnitt tilpasset brukerne.** Er appen lett å finne frem i? Fungerer den på mobil? Hva har du gjort for universell utforming (for eksempel tekst på knappene, at alt kan brukes med tastatur, tydelige farger)?
-
-
-
-**Regler for innhold.** Har du brukt bilder, tekst eller kode fra andre, og har du skrevet hvor det kommer fra?
-
-
-
-**Programmeringsspråk.** Hvorfor JavaScript og Node.js her? Hva gjør koden, og hvordan ville du gjort en liten endring?
-
-
-
-**Kundens behov.** Hvordan påvirket det familien sa hvordan appen ble?
-
-
-
-**Database.** Hvordan hentes statistikken ut? Hva måtte endres i databasen hvis man la til en utvidelse, for eksempel flere familier?
+Det funker bra på mobil, og fargene er lett å se.
+Jeg brukte JavaScript og Node.js fordi det synes jeg er enkelest å bruke.
 
 
 
 ## Karakter jeg mener jeg fortjener, og hvorfor
 
-
+4+.
+Jeg synes jeg jobbet bra, men selvfølgelig kan det improves.
